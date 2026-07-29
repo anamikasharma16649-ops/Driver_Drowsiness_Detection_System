@@ -1,5 +1,6 @@
 import cv2
 from datetime import datetime
+import time
 
 
 face_cascade = cv2.CascadeClassifier(r"haarcascade_frontalface_default.xml")
@@ -29,8 +30,8 @@ try:
             raise Exception("Failed to read from the camera.")
 
         frame = cv2.flip(frame,1)
-        current_time = datetime.now().strftime("%d/%m/%Y %I:%M:%S %p")
-        cv2.putText(frame,current_time,(10,120),cv2.FONT_HERSHEY_COMPLEX,1,(0,255,255),2)
+        date_time = datetime.now().strftime("%d/%m/%Y %I:%M:%S %p")
+        cv2.putText(frame,date_time,(10,120),cv2.FONT_HERSHEY_COMPLEX,1,(0,255,255),2)
         gray = cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY)
         faces = face_cascade.detectMultiScale(gray,1.1,5)
         face_count = len(faces)
@@ -56,7 +57,7 @@ try:
         key = cv2.waitKey(1) & 0xFF
         if key == ord("s"):
             cv2.imwrite("C:\\Users\\animi\\capture.jpg",frame)
-            print("Scrrenshot Saved Successfully.")
+            print("Screenshot Saved Successfully.")
         elif key == ord("q"):
             break
 
@@ -68,8 +69,6 @@ finally:
     if cap is not None:
         cap.release()
     cv2.destroyAllWindows()
-
-
 
 
 
