@@ -56,8 +56,11 @@ try:
         cv2.imshow("Camera",frame)
         key = cv2.waitKey(1) & 0xFF
         if key == ord("s"):
-            cv2.imwrite("C:\\Users\\animi\\capture.jpg",frame)
-            print("Screenshot Saved Successfully.")
+            filename = datetime.now().strftime("%Y%m%d_%H%M%S") + ".jpg"
+            path = f"C:\\Users\\animi\\{filename}"
+
+            cv2.imwrite(path, frame)
+            print(f"Screenshot Saved: {filename}")
         elif key == ord("q"):
             break
 
